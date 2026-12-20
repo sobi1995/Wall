@@ -1,69 +1,106 @@
-# Wall
+<div align="center">
 
-مدیر والپیپر پویا برای ویندوز. برنامه تصاویر باکیفیت را از سرویس‌های آنلاین می‌گیرد، روی یک یا چند مانیتور اعمال می‌کند و در پس‌زمینه با مصرف منابع پایین کار می‌کند.
+# Wall — مدیر والپیپر پویا برای ویندوز
 
-## انتخاب تکنولوژی
+**یک مدیر والپیپر مدرن، سبک و دوزبانه (فارسی / انگلیسی) برای ویندوز با پشتیبانی از چند مانیتور، دسته‌بندی‌های متنوع، رنگ‌های ساده و گرادیانت و تغییر خودکار روزانه بدون تکرار.**
 
-- **زبان و UI:** C# و WPF روی .NET 8
-- **چرا این انتخاب:** دسترسی مستقیم به APIهای ویندوز، System Tray، چندمانیتوره، و مصرف RAM/CPU کمتر از Electron
-- **ذخیره داده:** JSON برای تنظیمات، SQLite برای تاریخچه/علاقه‌مندی/دانلود
-- **کلید API:** رمزنگاری با Windows DPAPI در سطح کاربر جاری
+[![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![WPF](https://img.shields.io/badge/UI-WPF%20Windows-0078D4?logo=windows&logoColor=white)](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/)
+[![License](https://img.shields.io/badge/Platform-Windows%2010%2F11-10B981)](#)
+[![Donate](https://img.shields.io/badge/Donate-Coffeete-FF813F?logo=buy-me-a-coffee&logoColor=white)](https://coffeete.ir/sobhan)
 
-## معماری
+</div>
 
-```
-UI (WPF / MVVM)
-  └── ViewModels
-        └── Core
-              ├── Providers   Wallhaven / NASA / Local folder
-              ├── Services    Cache, Download, Scheduler, Wallpaper engine
-              └── Native      IDesktopWallpaper
-```
+---
 
-افزودن سرویس جدید فقط با پیاده‌سازی `IWallpaperProvider` و ثبت آن در `ProviderRegistry` انجام می‌شود.
+## پیش‌نمایش برنامه
 
-## منابع تصویر
+<p align="center">
+  <img src="docs/screenshots/colors.png" alt="Wall App - Solid Colors & Gradient Wallpaper" width="900" />
+</p>
 
-| سرویس | نقش | کلید |
+---
+
+## ویژگی‌های کلیدی
+
+- **تصاویر باکیفیت بالا (Full HD / 4K / Ultrawide):** در جستجو و دسته‌بندی‌ها فقط تصاویر با رزولوشن حداقل `1920x1080` (و برای دو مانیتور حداقل `2560x1080`) دریافت و نمایش داده می‌شوند.
+- **بیش از ۱۰۰ دسته‌بندی موضوعی با بارگذاری تدریجی (Infinite Scroll):** شامل فیلترهای اختصاصی **دو مانیتور (Dual Monitor)** و **انیمه / انیمیشن (Anime)** همراه با بارگذاری خودکار عکس‌های بیشتر هنگام اسکرول.
+- **پشتیبانی واقعی از دو مانیتور (Span):** تصاویر دو مانیتوره به‌صورت یکپارچه روی هر دو صفحه پخش می‌شوند (نه تکرار یک عکس روی هر دو مانیتور).
+- **تغییر خودکار هوشمند بدون تکرار:** می‌توانید هر دسته‌بندی را به‌عنوان پس‌زمینه‌ی چرخشی انتخاب کنید؛ برنامه تاریخچه عکس‌های اعمال‌شده را در SQLite نگه می‌دارد و هر روز تصاویر جدید و غیرتکراری دریافت می‌کند.
+- **پس‌زمینه رنگ ساده و گرادیانت (Solid Colors & Gradients):** انتخاب از بین رنگ‌ها و گرادیانت‌های آماده یا ساخت رنگ دلخواه با کد Hex و اعمال آن با کیفیت `4K` (`3840x2160`).
+- **داشبورد آماری و گرافیکی:** نمایش لحظه‌ای مصرف CPU و RAM برنامه، تعداد دفعات تغییر والپیپر، تعداد علاقه‌مندی‌ها، نمودار دسته‌بندی‌های پرکاربرد و منابع دریافت تصویر.
+- **دوزبانه (فارسی و انگلیسی) با فونت وزیر:** تغییر سریع زبان از نوار بالایی برنامه، چیدمان راست‌به‌چپ (RTL) برای فارسی با فونت **Vazir** و پشتیبانی از تم تاریک و روشن.
+- **سبک و بومی ویندوز:** ساخته شده با WPF و .NET 8، همراه با اجرای پس‌زمینه در System Tray و مصرف بسیار پایین منابع نسبت به برنامه‌های Electron.
+
+---
+
+## منابع دریافت تصویر
+
+| منبع | کاربرد | نیاز به کلید API |
 | --- | --- | --- |
-| Wallhaven | منبع اصلی والپیپر، فیلتر رزولوشن و نسبت تصویر | اختیاری |
-| NASA Images | تصاویر عمومی دامنه برای دسته فضا | لازم نیست |
-| پوشه محلی | تصاویر خود کاربر | لازم نیست |
+| **Wallhaven** | منبع اصلی والپیپرهای HD / 4K، فیلتر رزولوشن، انیمه و Ultrawide | اختیاری |
+| **Wikimedia Commons** | تصاویر باکیفیت و آزاد در موضوعات متنوع | ندارد |
+| **NASA Images** | تصاویر فضایی و نجومی باکیفیت | ندارد |
+| **پوشه محلی (Local Folder)** | استفاده از تصاویر شخصی کاربر | ندارد |
 
-Unsplash و Pexels عمداً منبع پیش‌فرض نیستند؛ شرایط استفاده آن‌ها ساخت اپ والپیپر را محدود می‌کند.
+> افزودن منبع جدید تنها با پیاده‌سازی اینترفیس `IWallpaperProvider` و ثبت آن در `ProviderRegistry` انجام می‌شود.
 
-## تغییر والپیپر و چند مانیتور
+---
 
-- شناسایی مانیتورها با `IDesktopWallpaper` و در صورت نیاز `Screen.AllScreens`
-- حالت‌های Fill / Fit / Stretch / Center با پیش‌رندر تصویر برای هر مانیتور
-- حالت Span یک بوم مشترک روی دسکتاپ مجازی می‌سازد
-- ویندوز فقط یک Position سراسری دارد؛ برای تصویر جدا روی هر مانیتور، تصاویر از پیش آماده‌شده روی یک بوم Span چیده می‌شوند
-- انیمیشن Fade/Crossfade با پنجره پوششی کوتاه انجام می‌شود؛ API رسمی والپیپر انیمیشن قابل‌تنظیم ندارد
-- والپیپر متحرک در معماری با `ILiveWallpaperProvider` برای آینده در نظر گرفته شده است
+## معماری پروژه
 
-## محدودیت‌های ویندوز
-
-- انیمیشن بومی تغییر والپیپر قابل کنترل دقیق نیست و به تنظیمات انیمیشن ویندوز وابسته است
-- Position تصویر برای همه مانیتورها مشترک است
-- والپیپر ویدیویی API پایدار رسمی ندارد و باید جداگانه روی WorkerW پیاده شود
-
-## اجرا
-
-```powershell
-dotnet run --project src\Wall\Wall.csproj
+```text
+src/Wall/
+├── Core/
+│   ├── Models/         # مدل‌ها (WallpaperItem, SearchQuery, AppSettings, WallpaperCategory)
+│   ├── Native/         # ارتباط مستقیم با COM و IDesktopWallpaper ویندوز
+│   ├── Providers/      # ارائه‌دهندگان تصویر (Wallhaven, Wikimedia, NASA, Picsum, Local)
+│   └── Services/       # Scheduler, WallpaperEngine, ImageComposer, LibraryStore (SQLite), Cache
+├── Themes/             # تم تاریک (Dark.xaml)، روشن (Light.xaml) و استایل کنترل‌ها
+├── Ui/                 # سیستم دوزبانه (Loc.cs)، فونت وزیر (FontManager.cs) و مبدل‌ها
+├── ViewModels/         # لایه MVVM با CommunityToolkit.Mvvm
+└── MainWindow.xaml     # رابط کاربری واکنش‌گرا (Responsive)
 ```
 
-## انتشار و نصب
+---
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\publish.ps1
-powershell -ExecutionPolicy Bypass -File dist\Wall\Install-Wall.ps1
+## پیش‌نیازها و نحوه اجرا
+
+### پیش‌نیازها
+- **Windows 10 / 11**
+- **[.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)**
+
+### کلون و اجرا
+```bash
+git clone https://github.com/<your-username>/wall.git
+cd wall
+dotnet build src/Wall/Wall.csproj -c Release
+dotnet run --project src/Wall/Wall.csproj
 ```
 
-حذف:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\Programs\Wall\Uninstall-Wall.ps1"
+### ساخت نسخه قابل انتشار (Publish)
+```bash
+dotnet publish src/Wall/Wall.csproj -c Release -r win-x64 --self-contained false
 ```
 
-داده‌های برنامه در `%LOCALAPPDATA%\Wall` ذخیره می‌شود. گزارش‌ها در `%LOCALAPPDATA%\Wall\logs` هستند.
+---
+
+## تکنولوژی‌ها
+
+- **C# / .NET 8 (WPF)**
+- **CommunityToolkit.Mvvm** برای معماری MVVM
+- **Microsoft.Data.Sqlite** برای ذخیره تاریخچه، علاقه‌مندی‌ها، دانلودها و آمار
+- **Windows `IDesktopWallpaper` COM API** برای اعمال دقیق والپیپر روی یک یا چند مانیتور
+- **Windows DPAPI** برای نگهداری امن کلیدهای API در سطح کاربر
+
+---
+
+## حمایت از پروژه (Donate)
+
+اگر این برنامه برایتان مفید بوده است، می‌توانید از توسعه آن حمایت کنید:
+
+<p align="center">
+  <a href="https://coffeete.ir/sobhan">
+    <img src="https://img.shields.io/badge/حمایت_مالی_در_کافیته-coffeete.ir%2Fsobhan-10B981?style=for-the-badge&logo=buy-me-a-coffee&logoColor=white" alt="Donate on Coffeete" />
+  </a>
+</p>
